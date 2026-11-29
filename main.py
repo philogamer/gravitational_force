@@ -19,31 +19,35 @@ csto=fun.Constore()
 while True:
     dt=clock.tick(60)/1000
     for event in pygame.event.get():
+        fun.setting(msto,event)
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
-        fun.drag(msto,csto,event)
-        if event.type==pygame.MOUSEWHEEL and not msto.player.going:
-            if event.y>0: csto.zoom+=1*dt
-            elif event.y<0: csto.zoom-=1*dt
-            if csto.zoom>1:csto.zoom=1
-            if csto.zoom<0.15:csto.zoom=0.15
-        keys=pygame.key.get_pressed()
-        if keys[pygame.K_n] and not csto.rendermap:
-            csto.rendermap=True
-        if keys[pygame.K_p] and not csto.rendermap:
-            msto.player.going=False
-            msto.player.speedvector=pygame.Vector2(0,0)
-    if csto.rendermap:
-        msto=fun.Mapstore()
-    fun.makeuniverse(msto,csto)
-    fun.zoom(msto,csto)
-    #fun.stay(msto)
-    fun.gravitationalforce(msto,dt)
-    fun.drawtail(msto)
-    pygame.draw.circle(screen,(225,0,0),(70,70),50)
-    fun.drawgame(msto,csto,dt)
-    
+        if not msto.setting:    
+            fun.drag(msto,csto,event)
+            if event.type==pygame.MOUSEWHEEL and not msto.player.going:
+                if event.y>0: csto.zoom+=1*dt
+                elif event.y<0: csto.zoom-=1*dt
+                if csto.zoom>1: csto.zoom=1
+                if csto.zoom<0.15: csto.zoom=0.15
+            keys=pygame.key.get_pressed()
+            if keys[pygame.K_n] and not csto.rendermap:
+                csto.rendermap=True
+            if keys[pygame.K_p] and not csto.rendermap:
+                msto.player.going=False
+                msto.player.speedvector=pygame.Vector2(0,0)
+    if not msto.setting: 
+        if csto.rendermap:
+            msto=fun.Mapstore()
+        fun.makeuniverse(msto,csto)
+        fun.zoom(msto,csto)
+        
+        fun.stay(msto)
+        fun.gravitationalforce(msto,dt)
+        
+        
+        fun.drawgame(msto,csto,dt)
+    fun.drawsettingscreen(msto)
     
     
     pygame.display.update()

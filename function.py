@@ -5,11 +5,15 @@ from information import *
 pygame.init()
 pygame.mixer.init()
 pygame.font.init()
+font=pygame.font.Font('font.ttf',20)
 
+def write(text,font,color,position):
+    screen.blit(font.render(text,True,color),position)
 
 def drawgame(msto,csto,dt):
     screen.fill((0,0,0))
     transparentscreen.fill((0,0,0,210))
+    drawtail(msto)
     for i in msto.stars:
         i.draw(msto.player.showpos-msto.player.pos)
     drawdrag(msto,csto)
@@ -19,21 +23,6 @@ def drawgame(msto,csto,dt):
         i.draw(dt,msto.player.speedvector)
     screen.blit(transparentscreen)
     msto.player.draw()
-def drag(msto,csto,event):
-    if event.type==pygame.MOUSEBUTTONDOWN and event.button==1 and not msto.player.going and csto.zoom==1:
-        msto.drag=True
-    if event.type==pygame.MOUSEBUTTONUP and event.button==1 and not msto.player.going and csto.zoom==1:
-        msto.player.going=True
-        msto.drag=False
-        take=pygame.Vector2(pygame.mouse.get_pos())
-        if pygame.math.Vector2.magnitude(msto.player.showpos-take)>200:
-            take=msto.player.showpos-pygame.math.Vector2.normalize(msto.player.showpos-take)*200
-        msto.player.speedvector=pygame.math.Vector2(msto.player.showpos-take)*0.7
-def drawtail(msto):
-    msto.tails.append(Tail(msto.player.showpos,msto.player.radius))
-    for i in msto.tails:
-        if i.radius<=0:
-            msto.tails.remove(i)
 def drawdrag(msto,csto):
     if msto.drag and not msto.player.going and csto.zoom==1:
         pos1=pygame.Vector2(pygame.mouse.get_pos())
@@ -44,6 +33,27 @@ def drawdrag(msto,csto):
         pos2=msto.player.showpos+side
         pos3=msto.player.showpos-side
         pygame.draw.polygon(screen,(225,225,225),(pos1,pos2,pos3))
+def drawtail(msto):
+    msto.tails.append(Tail(msto.player.showpos,msto.player.radius))
+    for i in msto.tails:
+        if i.radius<=0:
+            msto.tails.remove(i)
+def drawsettingscreen(msto):
+    settingscreen.fill((0,0,0,0))
+    if msto.setting:
+        settingscreen.fill((0,0,0,210))
+    for i in msto.buttons:
+        i.draw()
+    screen.blit(settingscreen)
+
+def star(msto,testx,testy):
+    num=random.randint(20,40)
+    for i in range(0,num+1):
+        x=random.choice(testx)
+        testx.remove(x)
+        y=random.choice(testy)
+        testy.remove(y)
+        msto.stars.append(Planet(2,x,y,0))
 def makeplanet(msto,csto,locatex,locatey):
     count=0
     radiusgacha=list(range(50,101))
@@ -95,8 +105,7 @@ def makeplanet(msto,csto,locatex,locatey):
             count+=1
         if x in locatex: locatex.remove(x)
         if y in locatey: locatey.remove(y)
-        if len(locatex)==0 or len(locatey)==0: break
-        
+        if len(locatex)==0 or len(locatey)==0: break        
 def makeuniverse(msto,csto):
     if csto.rendermap:    
         for i in range(-4,4):
@@ -107,18 +116,11 @@ def makeuniverse(msto,csto):
                 locatey=list(range(b,b+700))
                 makeplanet(msto,csto,locatex,locatey)
         csto.rendermap=False
+
 def gravitationalforce(msto,dt):
     if msto.player.going:
         for i in msto.planets:
             msto.player.speedvector+=i.GM/pygame.math.Vector2.magnitude_squared(i.pos-msto.player.pos)*dt*(i.pos-msto.player.pos)
-def star(msto,testx,testy):
-    num=random.randint(20,40)
-    for i in range(0,num+1):
-        x=random.choice(testx)
-        testx.remove(x)
-        y=random.choice(testy)
-        testy.remove(y)
-        msto.stars.append(Planet(2,x,y,0))
 def stay(msto):
     for i in msto.planets:
         if pygame.math.Vector2.magnitude(i.pos-msto.player.pos)<=i.radius:
@@ -126,6 +128,17 @@ def stay(msto):
             r=pygame.math.Vector2.normalize(i.pos-msto.player.pos)*(msto.player.radius+i.radius)
             msto.player.pos=i.pos-r
             msto.player.going=False
+
+def drag(msto,csto,event):
+    if event.type==pygame.MOUSEBUTTONDOWN and event.button==1 and not msto.player.going and csto.zoom==1:
+        msto.drag=True
+    if event.type==pygame.MOUSEBUTTONUP and event.button==1 and not msto.player.going and csto.zoom==1:
+        msto.player.going=True
+        msto.drag=False
+        take=pygame.Vector2(pygame.mouse.get_pos())
+        if pygame.math.Vector2.magnitude(msto.player.showpos-take)>200:
+            take=msto.player.showpos-pygame.math.Vector2.normalize(msto.player.showpos-take)*200
+        msto.player.speedvector=pygame.math.Vector2(msto.player.showpos-take)*0.7
 def zoom(msto,csto):
     take=pygame.Vector2(msto.player.pos)
     for i in msto.planets:
@@ -139,5 +152,24 @@ def zoom(msto,csto):
         i.pos=take+r
     msto.player.radius=msto.player.radius/csto.previouszoom*csto.zoom
     csto.previouszoom=csto.zoom
+def setting(msto,event):
+    if msto.setting:
+        msto.buttons=[]
+        for i in ['setting']:
+            addbutton(msto,i)
+    else:
+        msto.buttons=[]
+        addbutton(msto,'setting')
+    take=pygame.Vector2(pygame.mouse.get_pos())
+    if event.type==pygame.MOUSEBUTTONDOWN and event.button==1:
+        for i in msto.buttons:
+            if i.rect.collidepoint(take):
+                if i.type=='setting':
+                    msto.setting=not msto.setting
+        
+def addbutton(msto,type):
+    pos=button_info.get(type).get('pos')
+    width=button_info.get(type).get('width')
+    msto.buttons.append(Button(pos,type,width))
 
 #def replay

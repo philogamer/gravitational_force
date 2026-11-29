@@ -6,12 +6,14 @@ pygame.mixer.init()
 pygame.font.init()
 screen=pygame.display.set_mode((1400,700))
 transparentscreen=pygame.Surface((1400,700), pygame.SRCALPHA)
+settingscreen=pygame.Surface((1400,700), pygame.SRCALPHA)
 
 class Constore:
     def __init__(self):
         self.rendermap=True
         self.previouszoom=1
         self.zoom=1
+        self.settings=[]
 class Mapstore:
     def __init__(self):
         self.player=Player()
@@ -19,6 +21,8 @@ class Mapstore:
         self.drag=False
         self.planets=[]
         self.stars=[]
+        self.setting=False
+        self.buttons=[]
 
 class Player:
     def __init__(self):
@@ -40,7 +44,7 @@ class Tail:
         self.radius=radius
     def draw(self,dt,speedvector):
         self.pos-=speedvector*self.speedratio
-        a=min(speedvector.length()/150,1)
+        a=min(speedvector.length()/200,1)
         r = 255 if a < 0.6 else int(255 - (a - 0.6) / 0.4 * 155)
         g = int(50 + a / 0.5 * 205) if a < 0.5 else int(255 - (a - 0.5) / 0.5 * 205)
         b = 0 if a < 0.4 else int((a - 0.4) / 0.6 * 255)
@@ -61,10 +65,30 @@ class Planet:
     def draw(self,pos):
         a=255/self.radius
         for i in range(round(self.radius),0,-1):
-            pygame.draw.circle(transparentscreen,(self.a,self.b,self.c,i*a),self.pos+pos,i)
+            pygame.draw.circle(transparentscreen,(self.a,self.b,self.c,min(255,round(i*a))),self.pos+pos,i)
         if self.radius==2:
             pygame.draw.circle(transparentscreen,(self.a,self.b,self.c,self.lightforstar),self.pos+pos,self.radius)
         pygame.draw.circle(transparentscreen,(self.c,self.a,self.b,255),self.pos+pos,self.mradius,1)
         
-
-        
+class Button:
+    def __init__(self,pos,type,width):
+        self.x=pos.x
+        self.y=pos.y
+        self.pos=pos
+        self.type=type
+        self.w=width
+        if type=='setting':
+            self.rect= pygame.Rect(self.x,self.y,self.w,self.w)
+    def draw(self):
+        pygame.draw.rect(settingscreen,(255,255,255,255),self.rect,round(self.w*0.05))
+        if self.type=='setting':
+            pygame.draw.circle(settingscreen,(255,255,255,255),self.pos+pygame.Vector2(self.w*0.5,self.w*0.5),self.w*0.3)
+            
+            
+            
+button_info={
+    'setting':{
+        'pos':pygame.Vector2(1330,20),
+        'width':50
+    }
+}
