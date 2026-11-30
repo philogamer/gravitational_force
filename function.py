@@ -119,9 +119,12 @@ def makeuniverse(msto,csto):
         csto.rendermap=False
 
 def gravitationalforce(msto,dt):
-    if msto.player.going:
-        for i in msto.planets:
-            msto.player.speedvector+=i.GM/pygame.math.Vector2.magnitude_squared(i.pos-msto.player.pos)*dt*(i.pos-msto.player.pos)
+    if not button_info.get('anti gravity').get('on'):
+        if button_info.get('reverse').get('on'): a=-1
+        else: a=1
+        if msto.player.going:
+            for i in msto.planets:
+                msto.player.speedvector+=i.GM/pygame.math.Vector2.magnitude_squared(i.pos-msto.player.pos)*dt*(i.pos-msto.player.pos)*a
 def stay(msto):
     for i in msto.planets:
         if pygame.math.Vector2.magnitude(i.pos-msto.player.pos)<=i.radius:
@@ -134,12 +137,14 @@ def drag(msto,csto,event):
     if event.type==pygame.MOUSEBUTTONDOWN and event.button==1 and not msto.player.going and csto.zoom==1:
         msto.drag=True
     if event.type==pygame.MOUSEBUTTONUP and event.button==1 and not msto.player.going and csto.zoom==1:
-        msto.player.going=True
-        msto.drag=False
-        take=pygame.Vector2(pygame.mouse.get_pos())
-        if pygame.math.Vector2.magnitude(msto.player.showpos-take)>200:
-            take=msto.player.showpos-pygame.math.Vector2.normalize(msto.player.showpos-take)*200
-        msto.player.speedvector=pygame.math.Vector2(msto.player.showpos-take)*0.7
+        if msto.affectable:
+            msto.player.going=True
+            msto.drag=False
+            take=pygame.Vector2(pygame.mouse.get_pos())
+            if pygame.math.Vector2.magnitude(msto.player.showpos-take)>200:
+                take=msto.player.showpos-pygame.math.Vector2.normalize(msto.player.showpos-take)*200
+            msto.player.speedvector=pygame.math.Vector2(msto.player.showpos-take)*0.7
+        msto.affectable=True
 def zoom(msto,csto):
     take=pygame.Vector2(msto.player.pos)
     for i in msto.planets:
@@ -156,7 +161,7 @@ def zoom(msto,csto):
 def setting(msto,event):
     if button_info.get('setting').get('on'):
         msto.buttons=[]
-        for i in ['setting']:
+        for i in ['setting','collide','camera follow','reverse','anti gravity']:
             addbutton(msto,i)
     else:
         msto.buttons=[]

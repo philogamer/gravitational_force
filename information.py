@@ -22,6 +22,7 @@ class Mapstore:
         self.stars=[]
         self.buttons=[]
         self.lastframe=None
+        self.affectable=True
 
 class Player:
     def __init__(self):
@@ -81,7 +82,7 @@ class Button:
         a=button_info.get(self.type).get('on')
         if self.type=='setting':
             pygame.draw.rect(settingscreen,(255,255,255,255),self.rect,round(self.w*0.05))      
-        elif self.type=='collide':
+        else:
             pygame.draw.ellipse(settingscreen,(255,255,255,255),self.rect,round(self.w*0.05))
         if button_info.get(self.type).get('on'): pygame.draw.circle(settingscreen,(255,255,255,255),self.pos+pygame.Vector2(self.w*0.5,self.w*0.5),self.w*0.3)
 button_info={
@@ -91,8 +92,23 @@ button_info={
         'on':False
     },
     'collide':{
-        'pos':pygame.Vector2(300,30),
+        'pos':pygame.Vector2(280,30),
         'width':50,
         'on':True
+    },
+    'camera follow':{
+        'pos':pygame.Vector2(460,100),
+        'width':50,
+        'on':True
+    },
+    'reverse':{
+        'pos':pygame.Vector2(280,170),
+        'width':50,
+        'on':False
+    },
+    'anti gravity':{
+        'pos':pygame.Vector2(460,240),
+        'width':50,
+        'on':False
     },
 }

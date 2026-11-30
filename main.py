@@ -23,7 +23,9 @@ while True:
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
-        if not fun.button_info.get('setting').get('on'):    
+        if fun.button_info.get('setting').get('on'):
+            msto.affectable=False
+        else:
             fun.drag(msto,csto,event)
             if event.type==pygame.MOUSEWHEEL and not msto.player.going:
                 if event.y>0: csto.zoom+=1*dt
@@ -42,7 +44,7 @@ while True:
         fun.makeuniverse(msto,csto)
         fun.zoom(msto,csto)
         
-        fun.stay(msto)
+        if fun.button_info.get('collide').get('on'): fun.stay(msto)
         fun.gravitationalforce(msto,dt)
         
         
