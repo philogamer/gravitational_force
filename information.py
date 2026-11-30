@@ -13,7 +13,6 @@ class Constore:
         self.rendermap=True
         self.previouszoom=1
         self.zoom=1
-        self.settings=[]
 class Mapstore:
     def __init__(self):
         self.player=Player()
@@ -21,8 +20,8 @@ class Mapstore:
         self.drag=False
         self.planets=[]
         self.stars=[]
-        self.setting=False
         self.buttons=[]
+        self.lastframe=None
 
 class Player:
     def __init__(self):
@@ -77,18 +76,23 @@ class Button:
         self.pos=pos
         self.type=type
         self.w=width
-        if type=='setting':
-            self.rect= pygame.Rect(self.x,self.y,self.w,self.w)
+        self.rect= pygame.Rect(self.x,self.y,self.w,self.w)
     def draw(self):
-        pygame.draw.rect(settingscreen,(255,255,255,255),self.rect,round(self.w*0.05))
+        a=button_info.get(self.type).get('on')
         if self.type=='setting':
-            pygame.draw.circle(settingscreen,(255,255,255,255),self.pos+pygame.Vector2(self.w*0.5,self.w*0.5),self.w*0.3)
-            
-            
-            
+            pygame.draw.rect(settingscreen,(255,255,255,255),self.rect,round(self.w*0.05))      
+        elif self.type=='collide':
+            pygame.draw.ellipse(settingscreen,(255,255,255,255),self.rect,round(self.w*0.05))
+        if button_info.get(self.type).get('on'): pygame.draw.circle(settingscreen,(255,255,255,255),self.pos+pygame.Vector2(self.w*0.5,self.w*0.5),self.w*0.3)
 button_info={
     'setting':{
         'pos':pygame.Vector2(1330,20),
-        'width':50
-    }
+        'width':50,
+        'on':False
+    },
+    'collide':{
+        'pos':pygame.Vector2(300,30),
+        'width':50,
+        'on':True
+    },
 }

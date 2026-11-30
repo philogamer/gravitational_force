@@ -23,7 +23,7 @@ while True:
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
-        if not msto.setting:    
+        if not fun.button_info.get('setting').get('on'):    
             fun.drag(msto,csto,event)
             if event.type==pygame.MOUSEWHEEL and not msto.player.going:
                 if event.y>0: csto.zoom+=1*dt
@@ -36,7 +36,7 @@ while True:
             if keys[pygame.K_p] and not csto.rendermap:
                 msto.player.going=False
                 msto.player.speedvector=pygame.Vector2(0,0)
-    if not msto.setting: 
+    if not fun.button_info.get('setting').get('on'): 
         if csto.rendermap:
             msto=fun.Mapstore()
         fun.makeuniverse(msto,csto)
@@ -47,6 +47,7 @@ while True:
         
         
         fun.drawgame(msto,csto,dt)
+        msto.lastframe=screen.copy()
     fun.drawsettingscreen(msto)
     
     

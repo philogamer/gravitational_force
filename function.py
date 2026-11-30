@@ -5,9 +5,9 @@ from information import *
 pygame.init()
 pygame.mixer.init()
 pygame.font.init()
-font=pygame.font.Font('font.ttf',20)
+font=pygame.font.Font('font.ttf',50)
 
-def write(text,font,color,position):
+def write(text,font,color,position,screen):
     screen.blit(font.render(text,True,color),position)
 
 def drawgame(msto,csto,dt):
@@ -39,11 +39,12 @@ def drawtail(msto):
         if i.radius<=0:
             msto.tails.remove(i)
 def drawsettingscreen(msto):
+    screen.blit(msto.lastframe)
     settingscreen.fill((0,0,0,0))
-    if msto.setting:
-        settingscreen.fill((0,0,0,210))
+    if button_info.get('setting').get('on'): settingscreen.fill((0,0,0,200))
     for i in msto.buttons:
         i.draw()
+        if i.type!='setting': write(i.type,font,(255,255,255),(50,i.y),settingscreen)
     screen.blit(settingscreen)
 
 def star(msto,testx,testy):
@@ -153,7 +154,7 @@ def zoom(msto,csto):
     msto.player.radius=msto.player.radius/csto.previouszoom*csto.zoom
     csto.previouszoom=csto.zoom
 def setting(msto,event):
-    if msto.setting:
+    if button_info.get('setting').get('on'):
         msto.buttons=[]
         for i in ['setting']:
             addbutton(msto,i)
@@ -164,8 +165,8 @@ def setting(msto,event):
     if event.type==pygame.MOUSEBUTTONDOWN and event.button==1:
         for i in msto.buttons:
             if i.rect.collidepoint(take):
-                if i.type=='setting':
-                    msto.setting=not msto.setting
+                a=button_info.get(i.type).get('on')
+                button_info[i.type]['on']=not a
         
 def addbutton(msto,type):
     pos=button_info.get(type).get('pos')
