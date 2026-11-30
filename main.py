@@ -24,7 +24,7 @@ while True:
             pygame.quit()
             sys.exit()
         if fun.button_info.get('setting').get('on'):
-            msto.affectable=False
+            if not msto.player.going: msto.affectable=False
         else:
             fun.drag(msto,csto,event)
             if event.type==pygame.MOUSEWHEEL and not msto.player.going:
