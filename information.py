@@ -23,6 +23,7 @@ class Mapstore:
         self.buttons=[]
         self.lastframe=None
         self.affectable=True
+        self.bounce=False
 
 class Player:
     def __init__(self):
@@ -64,6 +65,7 @@ class Planet:
         self.b=random.randint(100,255)
         self.c=random.randint(100,255)
         self.lightforstar=255
+        self.bounce=False
     def draw(self,pos):
         a=255/self.radius
         for i in range(round(self.radius),0,-1):
@@ -98,10 +100,10 @@ button_info={
         'width':50,
         'on':True
     },
-    'camera follow':{
-        'pos':pygame.Vector2(460,100),
+    'bounce back':{
+        'pos':pygame.Vector2(400,100),
         'width':50,
-        'on':True
+        'on':False
     },
     'reverse':{
         'pos':pygame.Vector2(280,170),
@@ -109,8 +111,13 @@ button_info={
         'on':False
     },
     'anti gravity':{
-        'pos':pygame.Vector2(460,240),
+        'pos':pygame.Vector2(430,240),
         'width':50,
         'on':False
+    },
+    'camera follow':{
+        'pos':pygame.Vector2(460,310),
+        'width':50,
+        'on':True
     },
 }
