@@ -17,8 +17,9 @@ def drawgame(msto,csto,dt):
     for i in msto.stars:
         i.draw(msto.player.showpos-msto.player.pos)
     drawdrag(msto,csto)
-    for i in msto.planets:
-        i.draw(msto.player.showpos-msto.player.pos)
+    if button_info.get('visible').get('on'):
+        for i in msto.planets:
+            i.draw(msto.player.showpos-msto.player.pos)
     for i in msto.tails:
         i.draw(dt,msto.player.speedvector)
     screen.blit(transparentscreen)
@@ -124,21 +125,18 @@ def gravitationalforce(msto,dt):
         else: a=1
         if msto.player.going:
             for i in msto.planets:
-                if i.bounce:
-                    b=-40
-                    i.bounce=False
-                else:b=1
-                msto.player.speedvector+=i.GM/pygame.math.Vector2.magnitude_squared(i.pos-msto.player.pos)*dt*(i.pos-msto.player.pos)*a*b
+                msto.player.speedvector+=i.GM/pygame.math.Vector2.magnitude_squared(i.pos-msto.player.pos)*dt*(i.pos-msto.player.pos)*a
 def stay(msto):
     for i in msto.planets:
-        if pygame.math.Vector2.magnitude(i.pos-msto.player.pos)<=i.radius:
-            msto.player.speedvector=pygame.Vector2(0,0)
+        if pygame.math.Vector2.magnitude(i.pos-msto.player.pos)<=(i.radius+msto.player.radius-1):
             r=pygame.math.Vector2.normalize(i.pos-msto.player.pos)*(msto.player.radius+i.radius)
             msto.player.pos=i.pos-r
-            if button_info.get('bounce back').get('on'): 
-                msto.player.speedvector*=-1
-                i.bounce=True
-            else: msto.player.going=False
+            if button_info.get('reaction force').get('on'):
+                r=pygame.math.Vector2.normalize(r)
+                msto.player.speedvector.reflect_ip(r)
+            else: 
+                msto.player.going=False
+                msto.player.speedvector=pygame.Vector2(0,0)
 
 def drag(msto,csto,event):
     if event.type==pygame.MOUSEBUTTONDOWN and event.button==1 and not msto.player.going and csto.zoom==1:
@@ -168,7 +166,7 @@ def zoom(msto,csto):
 def setting(msto,event):
     if button_info.get('setting').get('on'):
         msto.buttons=[]
-        for i in ['setting','collide','camera follow','reverse','anti gravity','bounce back']:
+        for i in ['setting','collide','camera follow','reverse','anti gravity','reaction force','visible']:
             addbutton(msto,i)
     else:
         msto.buttons=[]

@@ -65,7 +65,6 @@ class Planet:
         self.b=random.randint(100,255)
         self.c=random.randint(100,255)
         self.lightforstar=255
-        self.bounce=False
     def draw(self,pos):
         a=255/self.radius
         for i in range(round(self.radius),0,-1):
@@ -100,8 +99,8 @@ button_info={
         'width':50,
         'on':True
     },
-    'bounce back':{
-        'pos':pygame.Vector2(400,100),
+    'reaction force':{
+        'pos':pygame.Vector2(490,100),
         'width':50,
         'on':False
     },
@@ -117,6 +116,11 @@ button_info={
     },
     'camera follow':{
         'pos':pygame.Vector2(460,310),
+        'width':50,
+        'on':True
+    },
+    'visible':{
+        'pos':pygame.Vector2(280,380),
         'width':50,
         'on':True
     },
