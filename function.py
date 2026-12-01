@@ -124,7 +124,9 @@ def gravitationalforce(msto,dt):
         else: a=1
         if msto.player.going:
             for i in msto.planets:
-                if i.bounce:b=-5
+                if i.bounce:
+                    b=-40
+                    i.bounce=False
                 else:b=1
                 msto.player.speedvector+=i.GM/pygame.math.Vector2.magnitude_squared(i.pos-msto.player.pos)*dt*(i.pos-msto.player.pos)*a*b
 def stay(msto):
