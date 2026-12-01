@@ -35,6 +35,7 @@ class Player:
         self.radius=10
     def draw(self):
         self.pos+=self.speedvector*self.speedratio
+        if not button_info.get('camera follow').get('on'): self.showpos=pygame.Vector2(self.pos)
         if self.going: pygame.draw.circle(screen,(250,250,250),self.showpos,self.radius)
         else: pygame.draw.circle(screen,(125,125,125),self.showpos,self.radius)
 class Tail:
@@ -44,6 +45,7 @@ class Tail:
         self.radius=radius
     def draw(self,dt,speedvector):
         self.pos-=speedvector*self.speedratio
+        if not button_info.get('camera follow').get('on'): self.pos+=speedvector*0.3
         a=min(speedvector.length()/200,1)
         r = 255 if a < 0.6 else int(255 - (a - 0.6) / 0.4 * 155)
         g = int(50 + a / 0.5 * 205) if a < 0.5 else int(255 - (a - 0.5) / 0.5 * 205)

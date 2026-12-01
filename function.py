@@ -172,10 +172,17 @@ def setting(msto,event):
             if i.rect.collidepoint(take):
                 a=button_info.get(i.type).get('on')
                 button_info[i.type]['on']=not a
-        
+                if i.type=='camera follow':
+                    lockposition(msto)
 def addbutton(msto,type):
     pos=button_info.get(type).get('pos')
     width=button_info.get(type).get('width')
     msto.buttons.append(Button(pos,type,width))
-
+def lockposition(msto):
+    if button_info.get('camera follow').get('on'): msto.player.showpos=pygame.Vector2(700,350)
+    for i in msto.planets+msto.stars:
+        i.pos+=msto.player.showpos-msto.player.pos
+    msto.player.pos=pygame.Vector2(msto.player.showpos)
+    
 #def replay
+
