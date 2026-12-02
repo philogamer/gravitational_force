@@ -124,9 +124,4 @@ button_info={
         'width':50,
         'on':True
     },
-    'drag limit':{
-        'pos':pygame.Vector2(390,450),
-        'width':50,
-        'on':True
-    },
 }
