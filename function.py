@@ -27,7 +27,7 @@ def drawgame(msto,csto,dt):
 def drawdrag(msto,csto):
     if msto.drag and not msto.player.going and csto.zoom==1:
         pos1=pygame.Vector2(pygame.mouse.get_pos())
-        if pygame.math.Vector2.magnitude(msto.player.showpos-pos1)>200:
+        if pygame.math.Vector2.magnitude(msto.player.showpos-pos1)>200 and button_info.get('drag limit').get('on'):
             pos1=msto.player.showpos-pygame.math.Vector2.normalize(msto.player.showpos-pos1)*200
         sidescale=pygame.math.Vector2.normalize(msto.player.showpos-pos1)*(msto.player.radius-1)
         side=pygame.math.Vector2.rotate(sidescale,90)
@@ -146,7 +146,7 @@ def drag(msto,csto,event):
             msto.player.going=True
             msto.drag=False
             take=pygame.Vector2(pygame.mouse.get_pos())
-            if pygame.math.Vector2.magnitude(msto.player.showpos-take)>200:
+            if pygame.math.Vector2.magnitude(msto.player.showpos-take)>200 and button_info.get('drag limit').get('on'):
                 take=msto.player.showpos-pygame.math.Vector2.normalize(msto.player.showpos-take)*200
             msto.player.speedvector=pygame.math.Vector2(msto.player.showpos-take)*0.7
         msto.affectable=True
@@ -166,7 +166,7 @@ def zoom(msto,csto):
 def setting(msto,event):
     if button_info.get('setting').get('on'):
         msto.buttons=[]
-        for i in ['setting','collide','camera follow','reverse','anti gravity','reaction force','visible']:
+        for i in ['setting','collide','camera follow','reverse','anti gravity','reaction force','visible','drag limit']:
             addbutton(msto,i)
     else:
         msto.buttons=[]
