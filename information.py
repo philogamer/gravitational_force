@@ -23,11 +23,14 @@ class Mapstore:
         self.buttons=[]
         self.lastframe=None
         self.affectable=True
-        self.bounce=False
+        
+        #rotate
+        self.GM=100
+        self.pos=pygame.Vector2(0,0)
 
 class Player:
     def __init__(self):
-        self.pos=pygame.Vector2(700,350)
+        self.pos=pygame.Vector2(0,0)
         self.showpos=pygame.Vector2(700,350)
         self.m=1
         self.speedvector=pygame.Vector2(0,0)
@@ -123,5 +126,10 @@ button_info={
         'pos':pygame.Vector2(280,380),
         'width':50,
         'on':True
+    },
+    'planet rotate':{
+        'pos':pygame.Vector2(460,450),
+        'width':50,
+        'on':False
     },
 }

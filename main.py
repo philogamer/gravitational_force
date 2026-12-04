@@ -44,7 +44,7 @@ while True:
         fun.makeuniverse(msto,csto)
         fun.zoom(msto,csto)
         
-        if fun.button_info.get('collide').get('on'): fun.stay(msto)
+        fun.stay(msto)
         fun.gravitationalforce(msto,dt)
         
         

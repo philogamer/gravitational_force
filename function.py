@@ -126,17 +126,24 @@ def gravitationalforce(msto,dt):
         if msto.player.going:
             for i in msto.planets:
                 msto.player.speedvector+=i.GM/pygame.math.Vector2.magnitude_squared(i.pos-msto.player.pos)*dt*(i.pos-msto.player.pos)*a
+    planetrotate(msto,dt)
 def stay(msto):
-    for i in msto.planets:
-        if pygame.math.Vector2.magnitude(i.pos-msto.player.pos)<=(i.radius+msto.player.radius-1):
-            r=pygame.math.Vector2.normalize(i.pos-msto.player.pos)*(msto.player.radius+i.radius)
-            msto.player.pos=i.pos-r
-            if button_info.get('reaction force').get('on'):
-                r=pygame.math.Vector2.normalize(r)
-                msto.player.speedvector.reflect_ip(r)
-            else: 
-                msto.player.going=False
-                msto.player.speedvector=pygame.Vector2(0,0)
+    if button_info.get('collide').get('on'): 
+        for i in msto.planets:
+            if pygame.math.Vector2.magnitude(i.pos-msto.player.pos)<=(i.radius+msto.player.radius-1):
+                r=pygame.math.Vector2.normalize(i.pos-msto.player.pos)*(msto.player.radius+i.radius)
+                msto.player.pos=i.pos-r
+                if button_info.get('reaction force').get('on'):
+                    r=pygame.math.Vector2.normalize(r)
+                    msto.player.speedvector.reflect_ip(r)
+                else: 
+                    msto.player.going=False
+                    msto.player.speedvector=pygame.Vector2(0,0)
+def planetrotate(msto,dt):
+    if button_info.get('planet rotate').get('on'):
+        for i in msto.planets:
+            a=pygame.math.Vector2.rotate(msto.pos-i.pos,90)
+            i.pos+=math.sqrt(msto.GM/pygame.math.Vector2.magnitude(msto.pos-i.pos))*dt*a
 
 def drag(msto,csto,event):
     if event.type==pygame.MOUSEBUTTONDOWN and event.button==1 and not msto.player.going and csto.zoom==1:
@@ -166,7 +173,7 @@ def zoom(msto,csto):
 def setting(msto,event):
     if button_info.get('setting').get('on'):
         msto.buttons=[]
-        for i in ['setting','collide','camera follow','reverse','anti gravity','reaction force','visible']:
+        for i in ['setting','collide','camera follow','reverse','anti gravity','reaction force','visible','planet rotate']:
             addbutton(msto,i)
     else:
         msto.buttons=[]
