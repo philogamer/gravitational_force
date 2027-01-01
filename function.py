@@ -5,7 +5,16 @@ from information import *
 pygame.init()
 pygame.mixer.init()
 pygame.font.init()
-font=pygame.font.Font('font.ttf',50)
+
+import sys, os
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+font=pygame.font.Font(resource_path('assets/font.ttf'),50)
 
 def write(text,font,color,position,screen):
     screen.blit(font.render(text,True,color),position)
